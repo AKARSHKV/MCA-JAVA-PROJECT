@@ -1,0 +1,170 @@
+{
+  "input": "C:\\college project\\snapsell (1)\\Snapsell_Project_Documentation.docx",
+  "fonts_by_char_count": {
+    "Cambria": 6622
+  },
+  "direct_run_formatting_runs": 204,
+  "direct_paragraph_formatting_paragraphs": 228,
+  "heading_like_paragraphs_not_heading_style": [
+    {
+      "para_index": 1,
+      "text": "[INSTITUTION NAME]",
+      "style": "Normal"
+    },
+    {
+      "para_index": 2,
+      "text": "Project Based Practical Report",
+      "style": "Normal"
+    },
+    {
+      "para_index": 3,
+      "text": "SNAPSELL",
+      "style": "Normal"
+    },
+    {
+      "para_index": 4,
+      "text": "STUDENT MARKETPLACE WEB APPLICATION",
+      "style": "Normal"
+    },
+    {
+      "para_index": 7,
+      "text": "[STUDENT NAME]\n[REGISTER NUMBER]",
+      "style": "Normal"
+    },
+    {
+      "para_index": 139,
+      "text": "Role",
+      "style": "Normal"
+    },
+    {
+      "para_index": 140,
+      "text": "Main responsibilities",
+      "style": "Normal"
+    },
+    {
+      "para_index": 147,
+      "text": "Component",
+      "style": "Normal"
+    },
+    {
+      "para_index": 148,
+      "text": "Technology / version evidence",
+      "style": "Normal"
+    },
+    {
+      "para_index": 149,
+      "text": "Purpose",
+      "style": "Normal"
+    },
+    {
+      "para_index": 177,
+      "text": "Resource",
+      "style": "Normal"
+    },
+    {
+      "para_index": 178,
+      "text": "Recommended baseline",
+      "style": "Normal"
+    },
+    {
+      "para_index": 187,
+      "text": "ID",
+      "style": "Normal"
+    },
+    {
+      "para_index": 188,
+      "text": "Requirement",
+      "style": "Normal"
+    },
+    {
+      "para_index": 209,
+      "text": "Layer",
+      "style": "Normal"
+    },
+    {
+      "para_index": 210,
+      "text": "Project packages / resources",
+      "style": "Normal"
+    },
+    {
+      "para_index": 211,
+      "text": "Responsibility",
+      "style": "Normal"
+    },
+    {
+      "para_index": 230,
+      "text": "Entity",
+      "style": "Normal"
+    },
+    {
+      "para_index": 231,
+      "text": "Important data",
+      "style": "Normal"
+    },
+    {
+      "para_index": 232,
+      "text": "Relationship summary",
+      "style": "Normal"
+    }
+  ],
+  "examples": {
+    "direct_paragraph_formatting": [
+      {
+        "para_index": 1,
+        "text": "[INSTITUTION NAME]",
+        "style": "Normal"
+      },
+      {
+        "para_index": 2,
+        "text": "Project Based Practical Report",
+        "style": "Normal"
+      },
+      {
+        "para_index": 3,
+        "text": "SNAPSELL",
+        "style": "Normal"
+      },
+      {
+        "para_index": 5,
+        "text": "Submitted in partial fulfilment of the requirements for\n[COURSE / PROGRAMME]",
+        "style": "Normal"
+      },
+      {
+        "para_index": 6,
+        "text": "Submitted by",
+        "style": "Normal"
+      }
+    ],
+    "direct_run_formatting": [
+      {
+        "para_index": 1,
+        "run_text": "[INSTITUTION NAME]",
+        "style": "Normal"
+      },
+      {
+        "para_index": 2,
+        "run_text": "Project Based Practical Report",
+        "style": "Normal"
+      },
+      {
+        "para_index": 3,
+        "run_text": "SNAPSELL",
+        "style": "Normal"
+      },
+      {
+        "para_index": 4,
+        "run_text": "STUDENT MARKETPLACE WEB APPLICATION",
+        "style": "Normal"
+      },
+      {
+        "para_index": 5,
+        "run_text": "Submitted in partial fulfilment of the requirements for\n[COURSE / PROGRAMME]",
+        "style": "Normal"
+      }
+    ]
+  },
+  "notes": [
+    "Direct formatting is not always wrong, but it often causes inconsistent output when templates change.",
+    "Heading-like paragraphs not using Heading styles can break TOC and accessibility."
+  ]
+}

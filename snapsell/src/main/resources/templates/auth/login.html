@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - SnapSell</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        /* Import a modern font */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            /* Vibrant gradient background */
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        /* Decorative background shapes */
+        .bg-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        .shape-1 {
+            width: 300px; height: 300px;
+            top: -100px; left: -100px;
+        }
+        .shape-2 {
+            width: 200px; height: 200px;
+            bottom: -50px; right: -50px;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Main Container */
+        .login-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            height: 650px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        /* Left Side: Illustration */
+        .illustration-side {
+            background: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80') center center / cover no-repeat;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 3rem;
+        }
+
+        /* Dark overlay for text readability */
+        .illustration-side::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to bottom, rgba(118, 75, 162, 0.4), rgba(102, 126, 234, 0.9));
+        }
+
+        .illustration-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+        }
+
+        /* Right Side: Form */
+        .form-side {
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: white;
+        }
+
+        /* Input Styling */
+        .custom-input-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .custom-input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #764ba2;
+            font-size: 1.2rem;
+        }
+
+        .custom-input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 2px solid #e1e1e1;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+
+        .custom-input:focus {
+            border-color: #764ba2;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(118, 75, 162, 0.1);
+            outline: none;
+        }
+
+        /* Button Styling */
+        .btn-custom {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn-custom:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(118, 75, 162, 0.3);
+            color: white;
+        }
+
+        /* Alerts */
+        .alert-custom {
+            border: none;
+            border-radius: 10px;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 768px) {
+            .login-wrapper {
+                height: auto;
+                border-radius: 0;
+                max-width: 100%;
+            }
+            .illustration-side {
+                display: none;
+            }
+            .form-side {
+                padding: 2rem;
+                min-height: 100vh;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Decorative Shapes -->
+    <div class="bg-shape shape-1"></div>
+    <div class="bg-shape shape-2"></div>
+
+    <div class="container">
+        <div class="login-wrapper row g-0">
+            
+            <!-- Left Side: Image & Branding -->
+            <div class="col-md-6 illustration-side">
+                <div class="illustration-content">
+                    <h1 class="fw-bold mb-3" style="font-size: 2.5rem;">
+                        <i class="bi bi-bag-heart-fill"></i> SnapSell
+                    </h1>
+                    <h4 class="mb-3">Your Campus. Your Marketplace.</h4>
+                    <p class="mb-0 text-white-50">Join thousands of students buying and selling textbooks, electronics, and dorm essentials securely in one place.</p>
+                </div>
+            </div>
+
+            <!-- Right Side: Login Form -->
+            <div class="col-md-6 form-side">
+                
+                <div class="mb-5">
+                    <h2 class="fw-bold text-dark mb-2">Welcome Back</h2>
+                    <p class="text-muted">Please enter your details to sign in.</p>
+                </div>
+
+                <!-- Messages -->
+                <div th:if="${param.registered}" class="alert alert-success alert-custom shadow-sm">
+                    <i class="bi bi-check-circle-fill me-2"></i> Account created! Please sign in.
+                </div>
+                <div th:if="${param.logout}" class="alert alert-info alert-custom shadow-sm">
+                    <i class="bi bi-info-circle-fill me-2"></i> You have been logged out securely.
+                </div>
+                <div th:if="${param.error}" class="alert alert-danger alert-custom shadow-sm">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i> Invalid email or password.
+                </div>
+
+                <form th:action="@{/login}" method="post">
+                    
+                    <!-- Email Input -->
+                    <div>
+                        <label class="form-label text-muted small fw-bold">Email Address</label>
+                        <div class="custom-input-group">
+                            <i class="bi bi-envelope"></i>
+                            <input type="email" name="username" class="custom-input" 
+                                   placeholder="student@college.edu" required autofocus>
+                        </div>
+                    </div>
+
+                    <!-- Password Input -->
+                    <div>
+                        <div class="d-flex justify-content-between">
+                            <label class="form-label text-muted small fw-bold">Password</label>
+                        </div>
+                        <div class="custom-input-group">
+                            <i class="bi bi-lock"></i>
+                            <input type="password" name="password" class="custom-input" 
+                                   placeholder="Enter your password" required>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn btn-custom w-100 mt-2">
+                        Sign In
+                    </button>
+                </form>
+
+                <div class="text-center mt-5">
+                    <p class="text-muted mb-0">Don't have an account?</p>
+                    <a th:href="@{/register}" class="text-decoration-none fw-bold" style="color: #764ba2;">
+                        Create a new account
+                    </a>
+                </div>
+
+                <div class="text-center mt-4 pt-3 border-top">
+                    <a th:href="@{/}" class="text-decoration-none text-muted small">
+                        <i class="bi bi-arrow-left"></i> Return to Home
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

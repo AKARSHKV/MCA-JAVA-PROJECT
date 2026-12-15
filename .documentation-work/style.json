@@ -1,0 +1,170 @@
+{
+  "input": "C:\\DOCUMENTATION\\26mcad13.docx",
+  "fonts_by_char_count": {
+    "Cambria": 740
+  },
+  "direct_run_formatting_runs": 1328,
+  "direct_paragraph_formatting_paragraphs": 665,
+  "heading_like_paragraphs_not_heading_style": [
+    {
+      "para_index": 10,
+      "text": "Project-Based Practical Report",
+      "style": "Normal"
+    },
+    {
+      "para_index": 28,
+      "text": "Academic Year 2026\u20132027",
+      "style": "Normal"
+    },
+    {
+      "para_index": 35,
+      "text": "Library Operations and the Need for a Web System",
+      "style": "Normal"
+    },
+    {
+      "para_index": 123,
+      "text": "Phase 1: Core Application Setup and Design",
+      "style": "List Paragraph"
+    },
+    {
+      "para_index": 594,
+      "text": "SL. No",
+      "style": "Table Paragraph"
+    },
+    {
+      "para_index": 595,
+      "text": "Content",
+      "style": "Table Paragraph"
+    },
+    {
+      "para_index": 596,
+      "text": "Page Number",
+      "style": "Table Paragraph"
+    },
+    {
+      "para_index": 635,
+      "text": "Hardware Component",
+      "style": "Table Paragraph"
+    },
+    {
+      "para_index": 636,
+      "text": "Minimum Development Specification",
+      "style": "Table Paragraph"
+    },
+    {
+      "para_index": 637,
+      "text": "Recommended Production Server Specification",
+      "style": "Table Paragraph"
+    },
+    {
+      "para_index": 638,
+      "text": "Processor (CPU)",
+      "style": "Table Paragraph"
+    },
+    {
+      "para_index": 641,
+      "text": "System Memory (RAM)",
+      "style": "Table Paragraph"
+    },
+    {
+      "para_index": 644,
+      "text": "Storage / Hard Disk",
+      "style": "Table Paragraph"
+    },
+    {
+      "para_index": 647,
+      "text": "Network Interface",
+      "style": "Table Paragraph"
+    },
+    {
+      "para_index": 650,
+      "text": "Display Resolution",
+      "style": "Table Paragraph"
+    },
+    {
+      "para_index": 653,
+      "text": "Software Category",
+      "style": "Table Paragraph"
+    },
+    {
+      "para_index": 654,
+      "text": "Environment / Component",
+      "style": "Table Paragraph"
+    },
+    {
+      "para_index": 655,
+      "text": "Version / Release",
+      "style": "Table Paragraph"
+    },
+    {
+      "para_index": 656,
+      "text": "Purpose & Configuration",
+      "style": "Table Paragraph"
+    },
+    {
+      "para_index": 657,
+      "text": "Operating System",
+      "style": "Table Paragraph"
+    }
+  ],
+  "examples": {
+    "direct_paragraph_formatting": [
+      {
+        "para_index": 3,
+        "text": "",
+        "style": "Body Text"
+      },
+      {
+        "para_index": 4,
+        "text": "",
+        "style": "Normal"
+      },
+      {
+        "para_index": 6,
+        "text": "",
+        "style": "Body Text"
+      },
+      {
+        "para_index": 7,
+        "text": "KRISTU JAYANTI INSTITUTE OF TECHNOLOGY(KJIT)",
+        "style": "Heading 1"
+      },
+      {
+        "para_index": 9,
+        "text": "",
+        "style": "Body Text"
+      }
+    ],
+    "direct_run_formatting": [
+      {
+        "para_index": 10,
+        "run_text": "Project-Based",
+        "style": "Normal"
+      },
+      {
+        "para_index": 10,
+        "run_text": " ",
+        "style": "Normal"
+      },
+      {
+        "para_index": 10,
+        "run_text": "Practical",
+        "style": "Normal"
+      },
+      {
+        "para_index": 10,
+        "run_text": " ",
+        "style": "Normal"
+      },
+      {
+        "para_index": 10,
+        "run_text": "Report",
+        "style": "Normal"
+      }
+    ]
+  },
+  "notes": [
+    "Direct formatting is not always wrong, but it often causes inconsistent output when templates change.",
+    "Heading-like paragraphs not using Heading styles can break TOC and accessibility."
+  ]
+}

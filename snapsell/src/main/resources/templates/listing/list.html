@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Browse Listings - SnapSell</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}"><i class="bi bi-bag-heart-fill"></i> SnapSell</a>
+        <div class="d-flex align-items-center gap-2">
+            <a th:href="@{/listings}" class="btn btn-light text-decoration-none fw-bold" style="color: #764ba2;">Browse</a>
+            <a th:href="@{/listings/new}" class="btn btn-nav btn-nav-warning text-decoration-none"><i class="bi bi-plus-circle"></i> Sell</a>
+            <a th:href="@{/listings/my}" class="btn btn-nav text-decoration-none">My Listings</a>
+            <a th:href="@{/wishlist}" class="btn btn-nav text-decoration-none"><i class="bi bi-heart-fill"></i> Wishlist</a>
+            <a th:href="@{/chat}" class="btn btn-nav text-decoration-none"><i class="bi bi-chat-dots-fill"></i> Messages</a>
+            <form th:action="@{/logout}" method="post" class="d-inline m-0">
+                <button class="btn btn-nav text-decoration-none">Logout</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-5">
+    
+    <!-- Search Bar -->
+    <div class="page-header">
+        <form method="get" th:action="@{/listings}" class="row g-2 w-100 align-items-center">
+            <div class="col-md-6">
+                <input type="text" name="q" class="form-control" placeholder="What are you looking for?" th:value="${searchQuery}">
+            </div>
+            <div class="col-md-4">
+                <select name="category" class="form-select">
+                    <option value="">All Categories</option>
+                    <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}" th:selected="${selectedCategory != null and selectedCategory == cat.id}"></option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <button class="btn btn-primary-custom w-100"><i class="bi bi-search"></i> Search</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Empty State -->
+    <div th:if="${listings.isEmpty()}" class="text-center py-5 bg-white rounded-4 shadow-sm">
+        <i class="bi bi-search text-muted display-1"></i>
+        <h3 class="mt-3 text-muted fw-bold">No listings found</h3>
+        <p class="text-muted">Try adjusting your search or category filter.</p>
+        <a th:href="@{/listings/new}" class="btn btn-primary-custom mt-2">Be the first to sell!</a>
+    </div>
+
+    <!-- Grid -->
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-4 col-xl-3" th:each="listing : ${listings}">
+            <div class="card custom-card h-100">
+                <a th:href="@{'/listings/' + ${listing.id}}" class="text-decoration-none">
+                    <img th:if="${primaryImageHelper.getPrimaryImage(listing) != null}" th:src="${primaryImageHelper.getPrimaryImage(listing)}" class="card-img-top" style="height: 200px; object-fit: cover;" alt="item">
+                    <div th:if="${primaryImageHelper.getPrimaryImage(listing) == null}" class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <i class="bi bi-image display-4"></i>
+                    </div>
+                </a>
+                <div class="card-body">
+                    <span class="badge bg-light text-dark border mb-2" th:text="${listing.category.name}">Category</span>
+                    <h5 class="card-title fw-bold text-dark mb-1" th:text="${listing.title}">Title</h5>
+                    <h4 class="text-primary fw-bold mb-2" style="color: #764ba2 !important;">₹<span th:text="${listing.price}">0</span></h4>
+                    <small class="text-muted"><i class="bi bi-person-circle"></i> <span th:text="${listing.seller.name}">Seller</span></small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
